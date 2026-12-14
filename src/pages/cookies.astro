@@ -1,0 +1,22 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Política de cookies">
+  <h2>¿Usa cookies esta web?</h2>
+  <p><strong>No.</strong> {site.brand} no instala cookies propias ni de analítica o publicidad. Por eso no verás ningún banner de cookies al entrar.</p>
+
+  <h2>Servicios de terceros</h2>
+  <p>Algunos elementos solo se cargan si tú lo decides:</p>
+  <table>
+    <thead><tr><th>Servicio</th><th>Cuándo se carga</th><th>Más información</th></tr></thead>
+    <tbody>
+      <tr><td>Google Maps</td><td>Solo al pulsar “Ver en el mapa”. Google puede instalar sus cookies a partir de ese momento.</td><td><a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Política de Google</a></td></tr>
+      <tr><td>WhatsApp / Instagram</td><td>Solo al pulsar un enlace hacia ellos; se abren en su propia web o app.</td><td><a href="https://www.facebook.com/privacy/policies/cookies/" target="_blank" rel="noopener">Política de Meta</a></td></tr>
+      <tr><td>Imágenes (Unsplash)</td><td>Al cargar la página. No instalan cookies.</td><td><a href="https://unsplash.com/privacy" target="_blank" rel="noopener">Política de Unsplash</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cómo gestionar las cookies</h2>
+  <p>Puedes borrar o bloquear las cookies de terceros desde la configuración de tu navegador en cualquier momento.</p>
+</Legal>

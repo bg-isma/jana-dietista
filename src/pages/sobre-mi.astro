@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waLink, img, site } from '../data/site';
+
+// Trayectoria. ⚠️ Añade años, centros y formación reales si quieres más detalle.
+const timeline = [
+  { k: 'El origen', t: 'Una relación difícil con la comida', p: 'Desde joven convivo con problemas digestivos. Comer, algo que para muchas personas es un placer, para mí era a menudo una fuente de dudas y malestar.' },
+  { k: 'Las respuestas', t: 'SGNC e intolerancia a la lactosa', p: 'Después de muchos años buscando respuestas recibí los diagnósticos de sensibilidad al gluten no celíaca e intolerancia a la lactosa. Todavía hoy sigo buscando respuestas a otras molestias con las que convivo.' },
+  { k: 'La formación', t: 'Estudio Dietética', p: 'Todo ello despertó mi interés por la nutrición y me llevó a formarme como dietista, para entender con rigor lo que estaba viviendo en primera persona.' },
+  { k: 'Hoy', t: 'Jana Dietista', p: 'Acompaño a personas online y en Moya (Gran Canaria) a cuidar su salud, mejorar sus hábitos y volver a disfrutar de la alimentación.' },
+];
+const values = [
+  ['Empatía real', 'Sé lo que es convivir con síntomas digestivos. No te voy a juzgar ni a pedir imposibles.'],
+  ['Rigor', 'Recomendaciones basadas en la evidencia, adaptadas a tu caso y sin modas.'],
+  ['Autonomía', 'Mi objetivo es que aprendas a decidir por ti misma, no que dependas de un menú.'],
+];
+---
+<Base title="Sobre mí" description="Conoce a Janira, la dietista detrás de Jana Dietista: su historia con la sensibilidad al gluten y la intolerancia a la lactosa y su forma de acompañarte.">
+  <section class="intro wrap">
+    <div>
+      <span class="eyebrow">Sobre mí</span>
+      <h1>Soy Janira, y entiendo <em>tu estómago</em> mejor de lo que crees.</h1>
+      <p class="lead">Mi experiencia me ha permitido comprender que tener dificultades con la alimentación puede afectar a mucho más que a nuestra salud física. También puede influir en nuestro bienestar emocional, nuestra vida social y nuestra relación con la comida.</p>
+    </div>
+    <figure>
+      <img src={img('photo-1573496359142-b8d87734a5a2', 800, 1000)} alt="Retrato de Janira" width="800" height="1000" fetchpriority="high" />
+    </figure>
+  </section>
+
+  <section class="section tl">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Mi trayectoria</span>
+        <h2 data-reveal>Cómo llegué <em>hasta aquí</em>.</h2>
+      </div>
+      <ol class="tl__list">
+        {timeline.map((s) => (
+          <li data-reveal>
+            <span class="tl__k">{s.k}</span>
+            <div>
+              <h3>{s.t}</h3>
+              <p>{s.p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section vals">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lo que me mueve</span>
+        <h2 data-reveal>Cuidar tu salud <em>sin dejar de disfrutar</em>.</h2>
+      </div>
+      <div class="vals__grid">
+        {values.map(([t, p], i) => (
+          <article data-reveal style={`--d:${i * 70}ms`}>
+            <Icon name="leaf" />
+            <h3>{t}</h3>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+      <div class="vals__cta">
+        <p class="lead">Hoy quiero utilizar mis conocimientos y mi experiencia para ayudar a otras personas a cuidar su salud, mejorar sus hábitos y disfrutar de la alimentación.</p>
+        <a class="btn" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> ¿Hablamos?</a>
+        <small>{site.colegiada}</small>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(2rem, 6vw, 5rem); }
+  .intro h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); margin: 1.3rem 0 1.6rem; }
+  .intro h1 em { color: var(--plum); }
+  .intro figure { margin: 0; }
+  .intro img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 999px 999px 28px 28px; clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px); animation: unveil 1300ms var(--ease-in-out) 100ms forwards; }
+  @keyframes unveil { to { clip-path: inset(0 0 0 0 round 999px 999px 28px 28px); } }
+
+  .tl { background: var(--cream); }
+  .tl__list { list-style: none; padding: 0; margin: 0; position: relative; }
+  .tl__list::before { content: ''; position: absolute; left: 180px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .tl__list li { display: grid; grid-template-columns: 180px 1fr; gap: 3rem; padding: 2rem 0; position: relative; }
+  .tl__list li::after { content: ''; position: absolute; left: 175px; top: 2.55rem; width: 11px; height: 11px; border-radius: 50%; background: var(--plum); box-shadow: 0 0 0 5px var(--cream); }
+  .tl__k { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--plum); padding-top: .2rem; }
+  .tl__list h3 { font-size: 1.9rem; margin-bottom: .6rem; }
+  .tl__list p { color: var(--muted); margin: 0; }
+
+  .vals__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .vals__grid article { padding: 2rem; border-radius: var(--radius); border: 1px solid var(--line); }
+  .vals__grid :global(svg) { width: 44px; color: var(--plum); margin-bottom: 2.5rem; }
+  .vals__grid h3 { margin-bottom: .6rem; }
+  .vals__grid p { color: var(--muted); margin: 0; }
+  .vals__cta { display: grid; justify-items: center; text-align: center; gap: 1.2rem; margin-top: 5rem; }
+  .vals__cta small { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .intro, .vals__grid { grid-template-columns: 1fr; }
+    .intro figure { max-width: 420px; }
+    .tl__list::before { left: 5px; }
+    .tl__list li { grid-template-columns: 1fr; gap: .4rem; padding-left: 2rem; }
+    .tl__list li::after { left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .intro img { clip-path: none; animation: none; } }
+</style>
