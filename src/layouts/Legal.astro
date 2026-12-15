@@ -5,7 +5,7 @@ const { title, updated = 'diciembre de 2026' } = Astro.props;
 ---
 <Base title={title}>
   <article class="legal wrap">
-    <span class="eyebrow">Información legal</span>
+    <span class="label">Información legal</span>
     <h1>{title}</h1>
     <p class="upd">Última actualización: {updated}</p>
     <div class="legal__body"><slot /></div>
@@ -16,9 +16,9 @@ const { title, updated = 'diciembre de 2026' } = Astro.props;
   h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 1rem 0 .6rem; }
   .upd { color: var(--muted); font-size: .9rem; margin-bottom: 3rem; }
   .legal__body :global(h2) { font-size: 1.7rem; margin: 2.8rem 0 1rem; }
-  .legal__body :global(p), .legal__body :global(li) { color: #4a443e; }
+  .legal__body :global(p), .legal__body :global(li) { color: #333; }
   .legal__body :global(ul) { padding-left: 1.2rem; display: grid; gap: .4rem; margin: 0 0 1em; }
   .legal__body :global(table) { width: 100%; border-collapse: collapse; font-size: .93rem; margin: 1rem 0; }
   .legal__body :global(th), .legal__body :global(td) { text-align: left; padding: .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .legal__body :global(a) { color: var(--plum); }
+  .legal__body :global(a) { color: var(--accent); }
 </style>

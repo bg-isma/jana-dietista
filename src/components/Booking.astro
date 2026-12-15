@@ -1,28 +1,28 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site';
-const motivos = ['Mejorar mis hábitos', 'Salud digestiva', 'Intolerancias / alergias', 'Comer de forma equilibrada', 'Otro motivo'];
+const motivos = ['Mejorar mis hábitos', 'Salud digestiva', 'Intolerancias', 'Comer de forma equilibrada', 'Otro motivo'];
 ---
 <form class="bk" data-bk data-wa={site.whatsapp}>
-  <p class="bk__title">Pide tu cita por WhatsApp</p>
-  <p class="bk__sub">Rellena esto y se abrirá WhatsApp con el mensaje preparado. No se guarda nada en esta web.</p>
+  <p class="bk__title">Pide tu cita</p>
+  <p class="bk__sub">Rellénalo y se abrirá WhatsApp con el mensaje escrito. Esta web no guarda nada.</p>
 
   <label class="bk__f">
-    <span>Tu nombre</span>
-    <input name="nombre" autocomplete="given-name" required placeholder="¿Cómo te llamas?" />
+    <span>Nombre</span>
+    <input name="nombre" autocomplete="given-name" required />
   </label>
 
   <fieldset class="bk__f">
     <legend>Modalidad</legend>
-    <div class="bk__seg">
+    <div class="bk__opts bk__opts--2">
       <label><input type="radio" name="modo" value="online" checked /><span>Online</span></label>
-      <label><input type="radio" name="modo" value="presencial en Moya" /><span>Presencial · Moya</span></label>
+      <label><input type="radio" name="modo" value="presencial en Moya" /><span>Presencial, Moya</span></label>
     </div>
   </fieldset>
 
   <fieldset class="bk__f">
-    <legend>¿En qué te ayudo?</legend>
-    <div class="bk__chips">
+    <legend>Motivo</legend>
+    <div class="bk__opts">
       {motivos.map((m, i) => (
         <label><input type="radio" name="motivo" value={m} checked={i === 0} /><span>{m}</span></label>
       ))}
@@ -30,37 +30,33 @@ const motivos = ['Mejorar mis hábitos', 'Salud digestiva', 'Intolerancias / ale
   </fieldset>
 
   <label class="bk__f">
-    <span>Algo más que quieras contarme <em>(opcional)</em></span>
+    <span>Algo más <em>(opcional)</em></span>
     <textarea name="extra" rows="3" placeholder="Horario que te viene mejor, dudas…"></textarea>
   </label>
 
-  <button class="btn btn--light bk__send" type="submit"><Icon name="whatsapp" /> Enviar por WhatsApp</button>
+  <button class="btn bk__send" type="submit"><Icon name="whatsapp" /> Abrir WhatsApp</button>
 </form>
 
 <style>
-  .bk { background: var(--paper); color: var(--ink); border-radius: 28px; padding: clamp(1.6rem, 4vw, 2.6rem); display: grid; gap: 1.3rem; box-shadow: 0 30px 80px -30px rgba(0,0,0,.4); }
+  .bk { background: var(--paper); color: var(--ink); border-radius: var(--r); padding: clamp(1.5rem, 3.5vw, 2.4rem); display: grid; gap: 1.4rem; }
   .bk__title { font-family: var(--serif); font-size: 1.9rem; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
-  .bk__sub { margin: -.6rem 0 0; font-size: .9rem; color: var(--muted); }
-  .bk__f { display: grid; gap: .5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
-  .bk__f > span, .bk__f legend { font-size: .85rem; font-weight: 600; padding: 0; margin-bottom: .5rem; }
-  .bk__f em { font-family: var(--sans); font-weight: 400; color: var(--muted); }
+  .bk__sub { margin: -.7rem 0 .2rem; font-size: .9rem; color: var(--muted); }
+  .bk__f { display: grid; gap: .45rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .bk__f > span, .bk__f legend { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: .45rem; }
+  .bk__f em { font-family: var(--sans); font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 400; }
   input:not([type=radio]), textarea {
-    width: 100%; font: inherit; font-size: 1rem; padding: .85rem 1rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink);
-    transition: border-color 200ms ease, box-shadow 200ms ease; resize: vertical;
+    width: 100%; font: inherit; font-size: 1rem; padding: .8rem .9rem; border-radius: var(--r); border: 1px solid #cfcfcf; background: #fff; color: var(--ink);
+    transition: border-color var(--fast) ease; resize: vertical;
   }
-  input:not([type=radio]):focus, textarea:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 4px var(--sage-soft); }
-  .bk__seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); padding: 4px; border-radius: 14px; }
-  .bk__seg label, .bk__chips label { position: relative; cursor: pointer; }
+  input:not([type=radio]):focus, textarea:focus { outline: none; border-color: var(--ink); }
+  .bk__opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .bk__opts--2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .bk__opts label { position: relative; cursor: pointer; }
   .bk input[type=radio] { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .bk__seg span { display: block; text-align: center; padding: .7rem; border-radius: 11px; font-size: .93rem; font-weight: 500; transition: background-color 200ms ease, box-shadow 200ms ease; }
-  .bk__seg input:checked + span { background: #fff; box-shadow: 0 2px 8px -2px rgba(0,0,0,.15); }
-  .bk__chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .bk__chips span { display: block; padding: .5rem .95rem; border-radius: 999px; border: 1px solid var(--line); font-size: .88rem; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out); }
-  .bk__chips label:active span { transform: scale(.97); }
-  .bk__chips input:checked + span { background: var(--sage); color: var(--paper); border-color: var(--sage); }
-  .bk input[type=radio]:focus-visible + span { outline: 2px solid var(--plum); outline-offset: 2px; }
-  .bk__send { --bg: #25d366; --fg: #0b3d1f; width: 100%; margin-top: .3rem; }
-  @media (hover: hover) and (pointer: fine) { .bk__send:hover { --bg: #1fbe5a; } }
+  .bk__opts span { display: block; text-align: center; padding: .6rem .9rem; border-radius: var(--r); border: 1px solid #cfcfcf; font-size: .9rem; transition: background-color var(--fast) ease, color var(--fast) ease, border-color var(--fast) ease; }
+  .bk__opts input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bk input[type=radio]:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bk__send { width: 100%; margin-top: .2rem; }
 </style>
 
 <script>
