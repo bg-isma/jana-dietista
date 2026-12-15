@@ -4,19 +4,21 @@ import { waLink } from '../data/site';
 ---
 <a class="wf" href={waLink()} target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-wf>
   <Icon name="whatsapp" />
-  <span>WhatsApp</span>
+  <span>¿Hablamos?</span>
 </a>
 <style>
   .wf {
-    position: fixed; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 40;
-    display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1rem;
-    border-radius: var(--r); background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem;
-    opacity: 0; pointer-events: none; transition: opacity var(--fast) ease, background-color var(--fast) ease;
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+    display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.15rem .85rem .95rem;
+    border-radius: 999px; background: #25d366; color: #0b3d1f; text-decoration: none; font-weight: 700; font-size: .95rem;
+    box-shadow: 0 10px 30px -8px rgba(18, 90, 45, .45);
+    opacity: 0; transform: translateY(12px) scale(0.96); pointer-events: none;
+    transition: opacity 250ms ease, transform 350ms var(--ease-out);
   }
-  .wf :global(svg) { width: 20px; height: 20px; }
-  .wf.is-on { opacity: 1; pointer-events: auto; }
-  @media (hover: hover) and (pointer: fine) { .wf:hover { background: var(--accent); } }
-  :global(html.menu-open) .wf { opacity: 0; pointer-events: none; }
+  .wf :global(svg) { width: 24px; height: 24px; }
+  .wf.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .wf:active { transform: scale(0.97); }
+  @media (max-width: 560px) { .wf span { display: none; } .wf { padding: .9rem; } }
 </style>
 <script>
   const wf = document.querySelector('[data-wf]') as HTMLElement;
